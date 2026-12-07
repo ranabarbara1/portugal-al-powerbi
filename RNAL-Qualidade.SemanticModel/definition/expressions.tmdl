@@ -1,0 +1,7 @@
+/// Folder that holds the 3 CSV files. If they move, change it only here
+/// (Transform data > Parameters > PastaDados). It must end with a backslash.
+expression PastaDados = "C:\Users\rana.xavier\carreira\github\portugal-al-powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 7fc98398-88e0-449c-94b2-89743281b982
+
+	annotation PBI_ResultType = Text
+

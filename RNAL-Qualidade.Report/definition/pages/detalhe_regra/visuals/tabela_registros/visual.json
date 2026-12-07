@@ -1,0 +1,198 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "tabela_registros",
+  "position": {
+    "x": 16,
+    "y": 180,
+    "z": 4000,
+    "height": 524,
+    "width": 1248,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_establishment"
+                    }
+                  },
+                  "Property": "NrRNAL"
+                }
+              },
+              "queryRef": "dim_establishment.NrRNAL",
+              "nativeQueryRef": "NrRNAL"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_establishment"
+                    }
+                  },
+                  "Property": "District"
+                }
+              },
+              "queryRef": "dim_establishment.District",
+              "nativeQueryRef": "District"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_establishment"
+                    }
+                  },
+                  "Property": "Municipality"
+                }
+              },
+              "queryRef": "dim_establishment.Municipality",
+              "nativeQueryRef": "Municipality"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_establishment"
+                    }
+                  },
+                  "Property": "Accommodation type"
+                }
+              },
+              "queryRef": "dim_establishment.Accommodation type",
+              "nativeQueryRef": "Accommodation type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_establishment"
+                    }
+                  },
+                  "Property": "Capacity"
+                }
+              },
+              "queryRef": "dim_establishment.Capacity",
+              "nativeQueryRef": "Capacity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_establishment"
+                    }
+                  },
+                  "Property": "Registration year"
+                }
+              },
+              "queryRef": "dim_establishment.Registration year",
+              "nativeQueryRef": "Registration year"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_establishment"
+                    }
+                  },
+                  "Property": "Geocoding reliability"
+                }
+              },
+              "queryRef": "dim_establishment.Geocoding reliability",
+              "nativeQueryRef": "Geocoding reliability"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Failures"
+                }
+              },
+              "queryRef": "_Measures.Failures",
+              "nativeQueryRef": "Failures"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Records failing this rule'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11L"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1E2A38'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

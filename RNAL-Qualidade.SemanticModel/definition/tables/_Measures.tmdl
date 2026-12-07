@@ -1,0 +1,67 @@
+/// Table that only holds the measures (its column is hidden).
+table _Measures
+	lineageTag: 71a9468d-de90-436c-8c62-4245416e994f
+
+	/// Number of establishments in the current filter context.
+	measure Records = COUNTROWS ( dim_establishment )
+		formatString: #,0
+		lineageTag: 2cef1158-39ba-46b3-a661-1299eb236dd2
+
+	/// Establishments that fail at least one of the filtered rules.
+	measure 'Records failing' = DISTINCTCOUNT ( fact_failure[NrRNAL] )
+		formatString: #,0
+		lineageTag: fe461afc-9c3a-485e-9b59-ed2e4895da01
+
+	/// Records failing / Records. DIVIDE avoids a divide-by-zero error.
+	measure '% failing' = DIVIDE ( [Records failing], [Records] )
+		formatString: 0.0%
+		lineageTag: b44b8ce3-41d3-4975-87e3-2d27fba7cfe7
+
+	/// Only rules with status defect, excluding V07 (LatLong text format), which hits 38% of records and would hide the rest.
+	measure 'Records with confirmed defect' =
+			CALCULATE (
+			    DISTINCTCOUNT ( fact_failure[NrRNAL] ),
+			    dim_rule[Status] = "defect",
+			    dim_rule[Rule] <> "V07"
+			)
+		formatString: #,0
+		lineageTag: c6d49f1d-99a4-4cde-9c44-83ab39fb724b
+
+	measure '% with confirmed defect' = DIVIDE ( [Records with confirmed defect], [Records] )
+		formatString: 0.0%
+		lineageTag: 2fb9bdb3-5534-4ee1-a04d-e20c56c4a30f
+
+	/// Both spellings count as reliable: the accented variant is defect V03 itself.
+	measure '% reliable geocoding' =
+			DIVIDE (
+			    CALCULATE ( [Records], dim_establishment[FiabilidadeGeo] IN { "Fiavel", "Fiável" } ),
+			    [Records]
+			)
+		formatString: 0.0%
+		lineageTag: 2e815e80-e0cf-4c41-aaee-f1e8f5d846c7
+
+	/// How many rules the record fails. On the detail page this measure is what carries the rule filter through to the establishment table.
+	measure Failures = COUNTROWS ( fact_failure )
+		formatString: #,0
+		lineageTag: 9440f494-b3b4-4bef-8f64-2d173a52239c
+
+	/// Share of the records in the current context. ALL removes only the filter on the reliability category, so the year filter from the tooltip stays.
+	measure '% of records' =
+			DIVIDE (
+			    [Records],
+			    CALCULATE ( [Records], ALL ( dim_establishment[Geocoding reliability] ) )
+			)
+		formatString: 0.0%
+		lineageTag: 74457b00-2454-49d2-9a62-644375dc233e
+
+	column Coluna1
+		dataType: string
+		isHidden
+		lineageTag: 99eef728-f9cc-4c18-9570-b1dc1cfcdc66
+		summarizeBy: none
+		sourceColumn: Coluna1
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [Coluna1 = text], {})
+

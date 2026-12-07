@@ -1,0 +1,103 @@
+/// Dimension: one row per establishment. NrRNAL is text because it is a key, not a number.
+table dim_establishment
+	lineageTag: a2051475-1b8c-4e00-8e55-063914f2811f
+
+	column NrRNAL
+		dataType: string
+		lineageTag: 1509820e-eb96-49e5-b8d8-fcdae764e8bb
+		summarizeBy: none
+		sourceColumn: NrRNAL
+
+	/// Modalidade translated in Power Query (step TypeEN).
+	column 'Accommodation type'
+		dataType: string
+		lineageTag: e380df97-4bb1-46fd-8eb2-1c893b9c7d45
+		summarizeBy: none
+		sourceColumn: TypeEN
+
+	column Capacity
+		dataType: int64
+		lineageTag: 64a969ff-e1ef-413a-8e9a-0cd25ab93f38
+		summarizeBy: none
+		sourceColumn: NrUtentes
+
+	column 'Registration year'
+		dataType: int64
+		lineageTag: 4a3b3c9f-a9fe-47f9-be09-ccddeb18e5c9
+		summarizeBy: none
+		sourceColumn: AnoRegisto
+
+	column FiabilidadeGeo
+		dataType: string
+		lineageTag: 256a2b11-5226-45e4-9c00-bb37f1649067
+		summarizeBy: none
+		sourceColumn: FiabilidadeGeo
+
+	column Municipality
+		dataType: string
+		lineageTag: 8c29b9f7-7cbd-4d66-96ff-793a43444a7e
+		summarizeBy: none
+		sourceColumn: Concelho
+
+	column District
+		dataType: string
+		lineageTag: 4eb7341b-753a-46de-851d-c36aeb830398
+		summarizeBy: none
+		sourceColumn: Distrito
+
+	column 'NUTS II region'
+		dataType: string
+		lineageTag: d920feee-ca04-461a-a8c1-9e36e3e06d9b
+		summarizeBy: none
+		sourceColumn: NUTSII
+
+	/// Text the map geocodes: "District, Portugal". Without the country, Bragança is placed in Brazil.
+	column 'Map location'
+		dataType: string
+		isHidden
+		lineageTag: 91a26192-0524-4eb0-bca0-b778e34a9769
+		dataCategory: Place
+		summarizeBy: none
+		sourceColumn: LocalMapa
+
+	/// FiabilidadeGeo in English. Both spellings ('Fiavel' and the accented 'Fiável', defect V03) count as Reliable, like the measure % reliable geocoding.
+	column 'Geocoding reliability'
+		dataType: string
+		lineageTag: a62e1e75-b11a-4a02-8cec-13ef4fe5ffc0
+		summarizeBy: none
+		sourceColumn: GeoReliability
+
+	column Modalidade
+		dataType: string
+		lineageTag: 9562ef3a-90a5-48eb-a4c8-947050d30525
+		summarizeBy: none
+		sourceColumn: Modalidade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_establishment = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "dim_establishment.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"NrRNAL", type text}, {"Modalidade", type text}, {"NrUtentes", Int64.Type}, {"AnoRegisto", Int64.Type}, {"FiabilidadeGeo", type text}, {"Concelho", type text}, {"Distrito", type text}, {"NUTSII", type text}}),
+				    LocalMapa = Table.AddColumn(Tipos, "LocalMapa", each [Distrito] & ", Portugal", type text),
+				    GeoReliability = Table.AddColumn(LocalMapa, "GeoReliability", each
+				        if [FiabilidadeGeo] = "Fiavel" then "Reliable"
+				        else if [FiabilidadeGeo] = "Fiável" then "Reliable"
+				        else if [FiabilidadeGeo] = "PoucoFiavel" then "Low reliability"
+				        else if [FiabilidadeGeo] = "NaoFiavel" then "Not reliable"
+				        else [FiabilidadeGeo], type text),
+				    TypeEN = Table.AddColumn(GeoReliability, "TypeEN", each
+				        if [Modalidade] = "Apartamento" then "Apartment"
+				        else if [Modalidade] = "Moradia" then "House"
+				        else if [Modalidade] = "Quartos" then "Rooms"
+				        else if [Modalidade] = "EstabelecimentoHospedagemHostel" then "Hostel"
+				        else if [Modalidade] = "EstabelecimentoHospedagem" then "Guesthouse"
+				        else [Modalidade], type text)
+				in
+				    TypeEN
+
+	annotation PBI_ResultType = Table
+

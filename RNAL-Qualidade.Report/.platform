@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "RNAL-Qualidade"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e560b4bc-e9e6-4b7d-a110-47f475ac1c11"
+  }
+}

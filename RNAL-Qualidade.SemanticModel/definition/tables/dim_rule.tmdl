@@ -1,0 +1,38 @@
+/// Dimension: one row per data quality rule.
+table dim_rule
+	lineageTag: f7c59085-4e7f-42f0-b090-b56173e1cdc6
+
+	column Rule
+		dataType: string
+		lineageTag: 33b7648e-ffa9-4767-9b37-254d7513e001
+		summarizeBy: none
+		sourceColumn: Rule
+
+	column Dimension
+		dataType: string
+		lineageTag: 0c1e1f7b-6f1e-4cee-931d-b7c4f8470d56
+		summarizeBy: none
+		sourceColumn: Dimension
+
+	column Description
+		dataType: string
+		lineageTag: 54c4204c-d42a-4794-8456-4dd72d0627e6
+		summarizeBy: none
+		sourceColumn: Description
+
+	column Status
+		dataType: string
+		lineageTag: cd04c203-1799-4d7a-98b5-5ff722a34599
+		summarizeBy: none
+		sourceColumn: Status
+
+	partition dim_rule = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "dim_rule.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"Rule", type text}, {"Dimension", type text}, {"Description", type text}, {"Status", type text}})
+				in
+				    Tipos
+

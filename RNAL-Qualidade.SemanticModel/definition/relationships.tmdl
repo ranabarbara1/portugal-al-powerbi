@@ -1,0 +1,8 @@
+relationship a78cab42-0133-4114-8a2c-e05dfc6d433a
+	fromColumn: fact_failure.NrRNAL
+	toColumn: dim_establishment.NrRNAL
+
+relationship f8f14411-1867-498f-a818-98efe3fd9a2f
+	fromColumn: fact_failure.Rule
+	toColumn: dim_rule.Rule
+

@@ -1,0 +1,28 @@
+/// Fact: one row per (record, failed rule).
+table fact_failure
+	lineageTag: 92232a55-9931-4a14-9b98-e8f7734669e2
+
+	column NrRNAL
+		dataType: string
+		isHidden
+		lineageTag: 9a987b1b-5beb-40f1-bb20-b4f5eedbeeda
+		summarizeBy: none
+		sourceColumn: NrRNAL
+
+	column Rule
+		dataType: string
+		isHidden
+		lineageTag: c9f6f8d1-8891-464b-bcc7-a9f44ef9015e
+		summarizeBy: none
+		sourceColumn: Rule
+
+	partition fact_failure = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "fact_failure.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"NrRNAL", type text}, {"Rule", type text}})
+				in
+				    Tipos
+

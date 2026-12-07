@@ -1,0 +1,17 @@
+Rule,Dimension,Description,Status
+C01,Completeness,Postal code missing,defect
+C02,Completeness,Establishment name missing or placeholder (e.g. 'N/A'),defect
+V01,Validity,Postal code not in NNNN-NNN format,defect
+V02,Validity,Modality outside the official list,defect
+V03,Validity,Geocoding reliability outside the domain (e.g. accent variant 'Fiável'),defect
+V04,Validity,Capacity (NrUtentes) zero or negative,defect
+V05,Validity,"Placeholder or implausible date (before 1950, e.g. 1900-01-01)",defect
+V06,Validity,Opening date in the future,defect
+V07,Validity,Coordinates text (LatLong) in a non-standard format,defect
+U01,Uniqueness,Registration number (NrRNAL) duplicated,defect
+U02,Uniqueness,"Same name, address, postal code and modality in more than one record",confirm with data owner
+K01,Consistency,X/Y and LatLong more than 1 km apart,defect
+K02,Consistency,Located in a different municipality from the rest of its postal code,defect
+K03,Consistency,Opening date before registration date,confirm with data owner
+A01,Accuracy,Capacity far above the norm for its modality (median + 10 MAD),confirm with data owner
+A02,Accuracy,Geocoding not classified as reliable,confirm with data owner

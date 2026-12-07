@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "RNAL-Qualidade"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8eb0d196-5fbf-431d-b96b-4e329b5677e9"
+  }
+}
