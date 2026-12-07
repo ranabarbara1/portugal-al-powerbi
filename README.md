@@ -6,6 +6,8 @@ It shows how reliable the register is, where the problems are and which records 
 
 The project is saved in **PBIP format**: the model (TMDL) and the report (JSON) are plain text, so every measure, query and visual can be read and versioned in Git.
 
+![Overview page](images/overview.png)
+
 ## What it shows
 
 - **112,118** records; **1,692 (1.5%)** have at least one confirmed defect.
@@ -19,6 +21,10 @@ The project is saved in **PBIP format**: the model (TMDL) and the report (JSON) 
 | **By district** | Where is geocoding least reliable, and which rules fail most in each district? It shows bars, a filled map with official district boundaries, and a district × rule heat map. |
 | **Rule detail** | Which records fail a given rule? This is a drill-through page: right-click a rule on the Overview > *Drill through*. |
 | **Tooltip: year** (hidden) | Shows the reliability split for one registration year when you hover over the yearly chart. |
+
+![By district page](images/by-district.png)
+
+![Rule detail page, drilled through from rule A02](images/rule-detail.png)
 
 ## Data model
 
@@ -63,6 +69,7 @@ RNAL-Qualidade.pbip              open this file in Power BI Desktop
 RNAL-Qualidade.SemanticModel/    model: tables, Power Query, DAX measures, relationships (TMDL)
 RNAL-Qualidade.Report/           report: pages and visuals (JSON), theme, district boundaries
 data/                            the three star-schema CSVs
+images/                          screenshots used in this README
 ```
 
 ## Data and sources

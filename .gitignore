@@ -1,3 +1,5 @@
 # Power BI project: local settings and data cache stay out
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+# PDF export used only to make the screenshots
+*.pdf
